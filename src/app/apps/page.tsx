@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { Footer } from "@/components/Footer";
 
@@ -17,13 +18,22 @@ export default function AppsPage() {
       themeColor: "#208AEF",
       iconLetter: "f",
       isLive: true,
-    }
-    // You can easily add more apps here in the future!
+    },
+    {
+      id: "chatvault",
+      name: "ChatVault",
+      category: "Chrome extension",
+      tagline: "Keep your ChatGPT chats together.",
+      description: "Save conversation links in Chrome, group them by project and follow connections between chats. Your library stays in your browser profile.",
+      url: "/chatvault",
+      themeColor: "#116653",
+      icon: "/chatvault/icon.png",
+    },
   ];
 
   return (
-    <div className="flex flex-col min-h-screen bg-background text-foreground">
-      <main className="flex-1 pt-32 pb-24 lg:pt-40 lg:pb-32 px-6 lg:px-12 max-w-7xl mx-auto w-full">
+    <div className="flex flex-col min-h-screen bg-background text-foreground font-[family-name:var(--font-geist-sans)]">
+      <div className="flex-1 pt-32 pb-24 lg:pt-40 lg:pb-32 px-6 lg:px-12 max-w-7xl mx-auto w-full">
         
         <div className="flex flex-col gap-16 lg:gap-24">
           
@@ -36,10 +46,10 @@ export default function AppsPage() {
               Internal Products
             </span>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.05] mb-6">
-              Our Apps
+              Apps &amp; extensions
             </h1>
             <p className="text-lg text-muted-foreground font-light max-w-2xl leading-relaxed">
-              In addition to building software for clients, we design and engineer our own consumer products and platforms.
+              Explore the apps and browser extensions we build at SimpliTechie.
             </p>
           </motion.div>
 
@@ -58,12 +68,16 @@ export default function AppsPage() {
                     <div className="absolute top-0 right-0 w-64 h-64 opacity-0 group-hover:opacity-10 transition-opacity duration-700 blur-[80px] pointer-events-none rounded-full" style={{ backgroundColor: app.themeColor }} />
 
                     <div className="flex items-start justify-between mb-8 relative z-10">
-                      <div 
-                        className="w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg"
-                        style={{ backgroundColor: app.themeColor }}
-                      >
-                        <span className="text-white font-bold text-3xl leading-none -mt-1">{app.iconLetter}</span>
-                      </div>
+                      {app.icon ? (
+                        <Image src={app.icon} width={64} height={64} alt="" />
+                      ) : (
+                        <div
+                          className="w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg"
+                          style={{ backgroundColor: app.themeColor }}
+                        >
+                          <span className="text-white font-bold text-3xl leading-none -mt-1">{app.iconLetter}</span>
+                        </div>
+                      )}
                       
                       <div className="w-10 h-10 rounded-full border border-border/50 flex items-center justify-center bg-background group-hover:bg-foreground group-hover:border-foreground group-hover:text-background transition-all duration-300">
                         <ArrowUpRight size={18} />
@@ -79,7 +93,7 @@ export default function AppsPage() {
                           </span>
                         )}
                       </div>
-                      <span className="text-sm font-medium" style={{ color: app.themeColor }}>
+                      <span className="text-sm font-medium text-muted-foreground">
                         {app.category}
                       </span>
                     </div>
@@ -97,7 +111,7 @@ export default function AppsPage() {
           </div>
 
         </div>
-      </main>
+      </div>
       
       <Footer />
     </div>
